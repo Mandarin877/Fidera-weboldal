@@ -2,7 +2,7 @@
    FIDERA – SZERKESZTHETŐ TARTALOM
    Ezt a fájlt az admin.html felületről lehet módosítani,
    forráskódhoz nem kell nyúlni.
-   Utolsó mentés: 2026-09-02T23:10:26.090Z
+   Utolsó mentés: 2026-09-02T23:14:48.551Z
    ============================================================ */
 window.FIDERA_CONTENT = {
   "site": {
@@ -101,10 +101,10 @@ window.FIDERA_CONTENT = {
       "weboldal": "www.kemenydoktor.hu"
     },
     {
-      "nev": "Háztartásigép-Park Üzlet",
+      "nev": "Facebook - Háztartásigép-Park Üzlet",
       "leiras": "Háztartási gépek felújítása, javítása és értékesítése.",
       "telefon": "+36 31 784 4201",
-      "weboldal": "Facebook - Háztartásigép-Park Üzlet"
+      "weboldal": ""
     }
   ],
   "cikkek": [
