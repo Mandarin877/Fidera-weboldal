@@ -2,7 +2,7 @@
    FIDERA – SZERKESZTHETŐ TARTALOM
    Ezt a fájlt az admin.html felületről lehet módosítani,
    forráskódhoz nem kell nyúlni.
-   Utolsó mentés: 2026-07-28T00:44:14.763Z
+   Utolsó mentés: 2026-09-02T23:10:26.090Z
    ============================================================ */
 window.FIDERA_CONTENT = {
   "site": {
@@ -35,7 +35,7 @@ window.FIDERA_CONTENT = {
     },
     {
       "nev": "Fűtésszerelés",
-      "leiras": "Kazáncsere, radiátorcsere, padlófűtés-kiépítés és fűtési rendszer beszabályozása, hogy minden helyiség egyformán meleg legyen."
+      "leiras": "Kazáncsere, radiátorcsere, padlófűtés-kiépítés és fűtési rendszer beszabályozása."
     },
     {
       "nev": "Duguláselhárítás",
@@ -78,18 +78,18 @@ window.FIDERA_CONTENT = {
   ],
   "velemenyek": [
     {
-      "nev": "K. Andrea – Gödöllő",
-      "szoveg": "Szombat este tört el a csövünk, vasárnap délelőttre megjavították. A munkaterületet tisztábban hagyták ott, mint ahogy találták.",
+      "nev": "",
+      "szoveg": "Kazáncserére kértem árajánlatot több helyről, itt kaptam a legérthetőbb magyarázatot arról, hogy mit miért csinálnak. A határidőt napra pontosan tartották - pacsi a srácoknak :)",
       "csillag": 5
     },
     {
-      "nev": "T. Gábor – Dunakeszi",
-      "szoveg": "Kazáncserére kértem árajánlatot három helyről, itt kaptam a legérthetőbb magyarázatot arról, hogy mit miért csinálnak. A határidőt napra pontosan tartották.",
+      "nev": "",
+      "szoveg": "Csőtörésünk volt hétvégén, gyorsan reagáltak és megoldották a problémát. Ami külön tetszett: pár héttel később visszakérdeztek, hogy minden rendben van-e. Ez nálam ritka egy szerelőnél.",
       "csillag": 5
     },
     {
-      "nev": "Sz. Márta – Vác",
-      "szoveg": "Évek óta visszatérő dugulásunk volt, mindenki csak a tünetet kezelte. Ők kamerával megkeresték az okát, azóta semmi gond.",
+      "nev": "",
+      "szoveg": "Régi radiátorokat cseréltettünk le az egész lakásban. Előre kaptunk egy tételes árajánlatot, és a végén pontosan annyi lett, amennyiben megállapodtunk. Tiszta munka, maguk után rendet raktak — ez sajnos nem magától értetődő.",
       "csillag": 5
     }
   ],
@@ -99,6 +99,12 @@ window.FIDERA_CONTENT = {
       "leiras": "Kéményvizsgálat és karbantartás – felújításainkon rendszeres partnerünk.",
       "telefon": "+36 70 340 2466",
       "weboldal": "www.kemenydoktor.hu"
+    },
+    {
+      "nev": "Háztartásigép-Park Üzlet",
+      "leiras": "Háztartási gépek felújítása, javítása és értékesítése.",
+      "telefon": "+36 31 784 4201",
+      "weboldal": "Facebook - Háztartásigép-Park Üzlet"
     }
   ],
   "cikkek": [
