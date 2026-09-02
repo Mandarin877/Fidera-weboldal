@@ -2,7 +2,7 @@
    FIDERA – SZERKESZTHETŐ TARTALOM
    Ezt a fájlt az admin.html felületről lehet módosítani,
    forráskódhoz nem kell nyúlni.
-   Utolsó mentés: 2026-09-02T23:14:48.551Z
+   Utolsó mentés: 2026-09-02T23:21:50.290Z
    ============================================================ */
 window.FIDERA_CONTENT = {
   "site": {
@@ -50,32 +50,7 @@ window.FIDERA_CONTENT = {
       "leiras": "Éves fűtés- és gázkészülék-átvizsgálás, kisebb javítások társasházaknak és irodáknak, tervezhető áron."
     }
   ],
-  "referenciak": [
-    {
-      "cim": "Fürdőszobai gépészet",
-      "kep": ""
-    },
-    {
-      "cim": "Fűtési rendszer szerelése",
-      "kep": ""
-    },
-    {
-      "cim": "Csőhálózat kialakítása",
-      "kep": ""
-    },
-    {
-      "cim": "Kazáncsere",
-      "kep": ""
-    },
-    {
-      "cim": "Duguláselhárítás",
-      "kep": ""
-    },
-    {
-      "cim": "Kivitelezési részlet",
-      "kep": ""
-    }
-  ],
+  "referenciak": [],
   "velemenyek": [
     {
       "nev": "",
