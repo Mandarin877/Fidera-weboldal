@@ -2,7 +2,7 @@
    FIDERA – SZERKESZTHETŐ TARTALOM
    Ezt a fájlt az admin.html felületről lehet módosítani,
    forráskódhoz nem kell nyúlni.
-   Utolsó mentés: 2026-09-15T14:58:58.147Z
+   Utolsó mentés: 2026-09-15T15:00:11.379Z
    ============================================================ */
 window.FIDERA_CONTENT = {
   "site": {
