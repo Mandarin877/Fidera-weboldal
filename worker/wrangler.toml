@@ -1,0 +1,9 @@
+name = "fidera-lead"
+main = "lead-worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://fiderageneral.com,https://www.fiderageneral.com"
+TO_EMAIL = "infofiderageneral@gmail.com"
+FROM_EMAIL = "Fidera ajánlatkérés <onboarding@resend.dev>"
+# A RESEND_API_KEY titkot NE ide írd, hanem: npx wrangler secret put RESEND_API_KEY
