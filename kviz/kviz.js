@@ -7,6 +7,7 @@
   var SITE_URL = 'https://www.fiderageneral.com/?utm_source=kviz&utm_medium=landing';
   /* A lead-fogadó (Cloudflare Worker) címe. Ha nem elérhető, az űrlap hibát és a telefonszámokat mutatja. */
   var LEAD_ENDPOINT = 'https://fidera-lead.infofiderageneral.workers.dev/';
+  var PIXEL_ID = '987476307736070'; /* Meta Pixel: csak hozzájárulás után töltődik be */
   var TRUST = ['Visszahívás 24 órán belül', 'Ingyenes helyszíni felmérés', 'Garancia a munkára'];
 
   var ZIP = { id: 'iranyitoszam', q: 'Mi az ingatlan irányítószáma?', hint: 'Így tudjuk, hogy a címére ki tudunk-e szállni.', type: 'zip' };
@@ -98,6 +99,25 @@
   function getConsent() { try { return localStorage.getItem(CKEY); } catch (e) { return null; } }
   function setConsent(v) { try { localStorage.setItem(CKEY, v); } catch (e) {} }
 
+
+  /* ---------- Meta Pixel (kizárólag hozzájárulással) ---------- */
+  var pixelOn = false;
+  function loadPixel() {
+    if (pixelOn || !PIXEL_ID) return;
+    pixelOn = true;
+    if (!window.fbq) {
+      var n = window.fbq = function () { if (n.callMethod) n.callMethod.apply(n, arguments); else n.queue.push(arguments); };
+      if (!window._fbq) window._fbq = n;
+      n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
+      var t = document.createElement('script'); t.async = true; t.src = 'https://connect.facebook.net/en_US/fbevents.js';
+      document.head.appendChild(t);
+    }
+    window.fbq('init', PIXEL_ID);
+    window.fbq('track', 'PageView');
+  }
+  function trackLead(eventId) {
+    try { if (pixelOn && window.fbq) window.fbq('track', 'Lead', { content_name: state.camp }, { eventID: eventId }); } catch (e) {}
+  }
 
   /* ---------- Küldés ---------- */
   function buildPayload(v) {
@@ -281,7 +301,8 @@
       if (state.sent || $('website').value) { finish(); return; } /* ismételt küldés vagy bot: nincs új lead */
       var btn = form.querySelector('button[type="submit"]'), sendErr = $('sendErr');
       sendErr.textContent = ''; btn.disabled = true; btn.textContent = 'Küldés…';
-      sendLead(buildPayload(v)).then(finish, function () {
+      var pl = buildPayload(v);
+      sendLead(pl).then(function () { trackLead(pl.eventId); finish(); }, function () {
         btn.disabled = false; btn.textContent = 'Kérem a visszahívást';
         sendErr.textContent = 'Nem sikerült elküldeni. Próbálja újra, vagy hívjon minket: ' + PHONES.join(' vagy ') + '.';
       });
@@ -323,11 +344,12 @@
 
   var consentBar = $('consent'), page = $('page');
   function closeConsent() { consentBar.hidden = true; page.classList.remove('pad-consent'); }
+  if (getConsent() === 'yes') loadPixel();
   if (getConsent()) closeConsent(); else { consentBar.hidden = false; page.classList.add('pad-consent'); }
   document.querySelectorAll('[data-consent]').forEach(function (b) {
     b.addEventListener('click', function () {
       setConsent(b.dataset.consent); closeConsent();
-      /* itt kapcsolható be a Meta Pixel, kizárólag „yes" esetén */
+      if (b.dataset.consent === 'yes') loadPixel();
     });
   });
 
