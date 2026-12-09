@@ -22,9 +22,9 @@
         { id: 'kazan', q: 'Milyen a mostani kazánja?', hint: 'Nem tudja? Semmi gond, a helyszínen megnézzük.', type: 'choice', options: [
           { v: 'kemenyes', l: 'Kéményes (nyílt égésterű)' }, { v: 'turbos', l: 'Turbós (zárt égésterű)' },
           { v: 'kondenzacios', l: 'Kondenzációs' }, { v: 'nem-tudom', l: 'Nem tudom' } ] },
-        { id: 'helyzet', q: 'Mikorra kell a csere?', type: 'choice', options: [
-          { v: 'surgos', l: 'Most nem működik' }, { v: 'honapon-belul', l: 'Egy hónapon belül' },
-          { v: 'szezon-utan', l: 'A fűtési szezon után' }, { v: 'tajekozodas', l: 'Csak tájékozódom' } ] },
+        { id: 'helyzet', q: 'Mikor kellene elvégezni a cserét?', type: 'choice', options: [
+          { v: 'surgos', l: 'Azonnal, mert nem működik' }, { v: 'honapon-belul', l: 'Egy hónapon belül' },
+          { v: 'szezon-utan', l: 'A fűtési szezon után' } ] },
         { id: 'meret', q: 'Mekkora a fűtendő terület?', hint: 'Durván elég, a pontos méretet úgyis felmérjük.', type: 'choice', options: [
           { v: '80-alatt', l: '80 m² alatt' }, { v: '80-150', l: '80–150 m²' },
           { v: '150-felett', l: '150 m² felett' }, { v: 'nem-tudom', l: 'Nem tudom' } ] },
