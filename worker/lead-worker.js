@@ -62,21 +62,20 @@ export default {
     rows.push(['Irányítószám', zip]);
     const at = d.attribution && typeof d.attribution === 'object' ? d.attribution : {};
     const src = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].map(function (k) { return str(at[k], 120) ? k + '=' + str(at[k], 120) : ''; }).filter(Boolean).join('  ');
-    const marketing = [d.consents.sms ? 'SMS' : '', d.consents.email ? 'e-mail' : ''].filter(Boolean).join(', ') || 'nincs';
 
     const subject = (urgent ? 'SÜRGŐS · ' : '') + 'Új ajánlatkérés · ' + CAMPS[camp] + ' · ' + name;
     const text = [
       (urgent ? '!!! SÜRGŐS: most nem működik / hiba van !!!\n' : '') + 'Kampány: ' + CAMPS[camp],
       'Név: ' + name, 'Telefon: ' + phone, 'E-mail: ' + (email || '-'), '',
       rows.map(function (r) { return r[0] + ' ' + r[1]; }).join('\n'), '',
-      'Marketing-hozzájárulás: ' + marketing, 'Forrás: ' + (src || '-')
+      'Forrás: ' + (src || '-')
     ].join('\n');
     const html = '<div style="font:15px/1.5 Arial,sans-serif;color:#1b1b1b">' +
       (urgent ? '<p style="background:#fde8e4;border:1px solid #c04b2d;padding:10px 12px;font-weight:bold">SÜRGŐS: most nem működik / hiba van. Hívja vissza előre!</p>' : '') +
       '<p><b>' + esc(CAMPS[camp]) + '</b></p>' +
       '<p><b>' + esc(name) + '</b><br><a href="tel:' + esc(phone.replace(/\s/g, '')) + '">' + esc(phone) + '</a><br>' + esc(email || '') + '</p>' +
       '<table cellpadding="4" style="border-collapse:collapse">' + rows.map(function (r) { return '<tr><td style="color:#666">' + esc(r[0]) + '</td><td><b>' + esc(r[1]) + '</b></td></tr>'; }).join('') + '</table>' +
-      '<p style="color:#666;font-size:13px">Marketing-hozzájárulás: ' + esc(marketing) + '<br>Forrás: ' + esc(src || '-') + '</p></div>';
+      '<p style="color:#666;font-size:13px">Forrás: ' + esc(src || '-') + '</p></div>';
 
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',

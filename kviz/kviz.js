@@ -112,7 +112,7 @@
     return {
       campaign: state.camp, answers: state.answers, summary: summary,
       contact: { name: v.name, phone: v.phone, email: v.email },
-      consents: { privacy: true, sms: v.mSms, email: v.mMail },
+      consents: { privacy: true },
       attribution: attr, eventId: uuid(), elapsedMs: Date.now() - state.t0, page: location.pathname
     };
   }
@@ -252,15 +252,13 @@
       h('div', { class: 'hp', 'aria-hidden': 'true' }, h('input', { type: 'text', id: 'website', name: 'website', tabindex: '-1', autocomplete: 'off' })),
       h('div', { class: 'checks' },
         h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'consent', checked: f.consent === true, 'aria-describedby': 'consentErr' }), h('span', null, 'Elolvastam az ', h('a', { href: './adatkezeles/', target: '_blank', rel: 'noopener' }, 'adatkezelési tájékoztatót'), ', és hozzájárulok az adataim kezeléséhez az ajánlatadás céljából.')),
-        h('p', { class: 'err', id: 'consentErr', role: 'alert' }),
-        h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'mSms', checked: f.mSms === true }), h('span', null, 'Szeretnék SMS-ben emlékeztetőt a következő karbantartásról. (nem kötelező)')),
-        h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'mMail', checked: f.mMail === true }), h('span', null, 'Szeretnék e-mailben emlékeztetőt a következő karbantartásról. (nem kötelező)'))),
+        h('p', { class: 'err', id: 'consentErr', role: 'alert' })),
       h('p', { class: 'err', id: 'sendErr', role: 'alert' }),
       h('button', { type: 'submit', class: 'btn wide' }, 'Kérem a visszahívást'));
 
     function readForm() {
       return { name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(),
-        consent: $('consent').checked, mSms: $('mSms').checked, mMail: $('mMail').checked };
+        consent: $('consent').checked };
     }
     form.addEventListener('input', function () { state.contact = readForm(); });
     form.addEventListener('change', function () { state.contact = readForm(); });
