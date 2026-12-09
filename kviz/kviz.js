@@ -8,7 +8,7 @@
   /* A lead-fogadó (Cloudflare Worker) címe. Ha nem elérhető, az űrlap hibát és a telefonszámokat mutatja. */
   var LEAD_ENDPOINT = 'https://fidera-lead.infofiderageneral.workers.dev/';
   var PIXEL_ID = '987476307736070'; /* Meta Pixel: csak hozzájárulás után töltődik be */
-  var TRUST = ['Visszahívás 24 órán belül', 'Ingyenes helyszíni felmérés', 'Garancia a munkára'];
+  var TRUST = ['Visszahívás 24 órán belül', 'Garancia a munkára'];
 
   var ZIP = { id: 'iranyitoszam', q: 'Mi az ingatlan irányítószáma?', hint: 'Így tudjuk, hogy a címére ki tudunk-e szállni.', type: 'zip' };
 
