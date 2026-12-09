@@ -5,8 +5,8 @@
   /* ---------- Szerkeszthető tartalom ---------- */
   var PHONES = ['+36 20 473 2775', '+36 70 453 0741'];
   var SITE_URL = 'https://www.fiderageneral.com/?utm_source=kviz&utm_medium=landing';
-  /* A lead-fogadó (Cloudflare Worker) címe. Amíg üres, az űrlap nem küld, hanem hibát mutat. */
-  var LEAD_ENDPOINT = '';
+  /* A lead-fogadó (Cloudflare Worker) címe. Ha nem elérhető, az űrlap hibát és a telefonszámokat mutatja. */
+  var LEAD_ENDPOINT = 'https://fidera-lead.infofiderageneral.workers.dev/';
   var TRUST = ['Visszahívás 24 órán belül', 'Ingyenes helyszíni felmérés', 'Garancia a munkára'];
 
   var ZIP = { id: 'iranyitoszam', q: 'Mi az ingatlan irányítószáma?', hint: 'Így tudjuk, hogy a címére ki tudunk-e szállni.', type: 'zip' };
