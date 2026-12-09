@@ -35,3 +35,5 @@ th { color: var(--muted); font-weight: 600; }
   td { border: 0; padding: 4px 0; }
   td::before { content: attr(data-l); display: block; color: var(--muted); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
 }
+.linkbtn { font: inherit; color: var(--accent-ink); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; min-height: 32px; }
+.linkbtn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 4px; }

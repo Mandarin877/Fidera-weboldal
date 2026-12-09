@@ -2,7 +2,7 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, follow">
@@ -14,10 +14,10 @@
 </head>
 <body>
 <main class="wrap">
-  <a class="brand" href="../" aria-label="Vissza az ajánlatkérő kvízhez"><span class="brand-mark">Fidera</span><span class="brand-sub">General Kft.</span></a>
+  <a class="brand" href="../" aria-label="Vissza a Fidera oldalára"><span class="brand-mark">Fidera</span><span class="brand-sub">General Kft.</span></a>
 
   <h1>Adatkezelési tájékoztató</h1>
-  <p class="meta">Ajánlatkérő kvíz (fiderageneral.com/kviz) · Hatályos: 2026. december 9-től</p>
+  <p class="meta">fiderageneral.com és az ajánlatkérő kvíz · Hatályos: 2026. december 9-től</p>
 
   <h2>1. Ki kezeli az adatait?</h2>
   <div class="box">
@@ -36,7 +36,7 @@
     <thead><tr><th>Cél</th><th>Adatok</th><th>Jogalap</th></tr></thead>
     <tbody>
       <tr><td data-l="Cél"><strong>Ajánlatkérés</strong>: visszahívás, helyszíni felmérés egyeztetése, árajánlat</td><td data-l="Adatok">Név, telefonszám, e-mail-cím (ha megadja), a kvíz válaszai (például kazán típusa, a munka időzítése, a fűtendő terület vagy a munka jellege), irányítószám</td><td data-l="Jogalap">Az Ön hozzájárulása (GDPR 6. cikk (1) a)), amelyet az űrlap elküldésével, a jelölőnégyzet bepipálásával ad meg</td></tr>
-      <tr><td data-l="Cél"><strong>Hirdetés eredményének mérése</strong></td><td data-l="Adatok">A hirdetési hivatkozásból érkező azonosítók (utm paraméterek, fbclid), a kitöltés időpontja és időtartama</td><td data-l="Jogalap">Hozzájárulás vagy jogos érdek (GDPR 6. cikk (1) a), f)): annak megállapítása, melyik hirdetésből érkezett az ajánlatkérés</td></tr>
+      <tr><td data-l="Cél"><strong>Hirdetés eredményének mérése</strong> (Meta Pixel), a weboldal és a kvíz látogatottságának mérése</td><td data-l="Adatok">Oldalmegtekintések, böngészőazonosítók (sütik), a hirdetési hivatkozásból érkező azonosítók (utm paraméterek, fbclid), a kitöltés időpontja és időtartama, az „ajánlatkérés elküldve" esemény</td><td data-l="Jogalap">Az Ön hozzájárulása (GDPR 6. cikk (1) a)), amelyet a sütisávban az „Elfogadom" gombbal ad meg. Elutasítás esetén a Pixel nem töltődik be.</td></tr>
       <tr><td data-l="Cél"><strong>Szerződéses kapcsolat</strong> (ha megrendelés lesz)</td><td data-l="Adatok">Az ügyfél- és számlázási adatok, a munka adatai</td><td data-l="Jogalap">Szerződés teljesítése és jogi kötelezettség (GDPR 6. cikk (1) b), c)); számviteli bizonylatok megőrzése</td></tr>
     </tbody>
   </table>
@@ -61,7 +61,13 @@
   <p>Egyes szolgáltatók az Európai Gazdasági Térségen kívül (például az Egyesült Államokban) is kezelhetik az adatokat. Ilyenkor az adattovábbítás megfelelő garanciák mellett történik (például az Európai Bizottság megfelelőségi határozata vagy általános szerződési feltételek alapján). Az adatokat nem adjuk el, és hirdetési célra másoknak nem adjuk át.</p>
 
   <h2>5. Sütik és böngészőtárolás</h2>
-  <p>Az oldal működéséhez szükséges kis adatokat a böngészőben tároljuk: a sütibeállítás választását (<code>fidera_consent</code>), valamint a hirdetési hivatkozás azonosítóit az aktuális munkamenetre. Mérő sütit (Meta Pixel) csak akkor használunk, ha az oldal alján az „Elfogadom" gombra kattint. A választását bármikor módosíthatja a böngésző adatainak törlésével.</p>
+  <ul>
+    <li><strong>Szükséges tárolás:</strong> a sütibeállítás választását a böngészőben tároljuk (<code>fidera_consent</code>), valamint a hirdetési hivatkozás azonosítóit az aktuális munkamenetre. Ezekhez nem kell hozzájárulás.</li>
+    <li><strong>Mérő sütik (Meta Pixel):</strong> csak akkor kerülnek a böngészőjébe, ha a sütisávban az „Elfogadom" gombra kattint. A választás a fiderageneral.com és a kvíz oldalain közös.</li>
+    <li><strong>Betűtípusok:</strong> az oldalak a Google Fonts betűtípusait a Google szervereiről töltik be, ezért az oldal megnyitásakor az Ön IP-címe a Google-höz kerül.</li>
+  </ul>
+  <p>A választását bármikor módosíthatja: <button type="button" id="resetConsent" class="linkbtn">Süti-beállítás törlése</button>. Ezután a következő oldalbetöltéskor újra megkérdezzük. A már elhelyezett sütiket a böngésző beállításaiban törölheti.</p>
+  <p id="resetMsg" role="status" class="meta"></p>
 
   <h2>6. Milyen jogai vannak?</h2>
   <p>Ön kérheti:</p>
@@ -82,7 +88,8 @@
   <h2>8. Adatbiztonság</h2>
   <p>Az adatok továbbítása titkosított (HTTPS) kapcsolaton történik. Az ajánlatkérésekhez csak a cég erre kijelölt munkatársai férnek hozzá.</p>
 
-  <a class="back" href="../">← Vissza az ajánlatkéréshez</a>
+  <a class="back" href="../">← Vissza a Fidera oldalára</a>
 </main>
+<script src="./beallitasok.js"></script>
 </body>
 </html>

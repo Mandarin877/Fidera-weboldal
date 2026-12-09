@@ -1,0 +1,11 @@
+#fcb { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000; background: #071827; color: #F2ECE4; border-top: 1px solid rgba(255,255,255,.14);
+  padding: 14px max(16px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  font: 15px/1.45 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+#fcb .fcb-in { max-width: 960px; margin: 0 auto; display: flex; gap: 12px 20px; align-items: center; flex-wrap: wrap; }
+#fcb p { margin: 0; flex: 1 1 320px; min-width: 0; }
+#fcb a { color: #F0B9A5; }
+#fcb .fcb-btns { display: flex; gap: 10px; flex: 0 0 auto; }
+#fcb button { font: inherit; font-weight: 700; min-height: 44px; padding: 0 20px; border-radius: 8px; cursor: pointer; border: 2px solid #F2ECE4; background: transparent; color: #F2ECE4; touch-action: manipulation; }
+#fcb button[data-c="yes"] { background: #C04B2D; border-color: #C04B2D; color: #fff; }
+#fcb button:focus-visible, #fcb a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 480px) { #fcb .fcb-btns { width: 100%; } #fcb .fcb-btns button { flex: 1; } }
