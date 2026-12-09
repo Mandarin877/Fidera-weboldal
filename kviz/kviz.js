@@ -251,7 +251,7 @@
       field('email', 'E-mail', '(nem kötelező)', { type: 'email', inputmode: 'email', autocomplete: 'email', autocapitalize: 'none', enterkeyhint: 'done', spellcheck: 'false', maxlength: '120' }, 'emailErr'),
       h('div', { class: 'hp', 'aria-hidden': 'true' }, h('input', { type: 'text', id: 'website', name: 'website', tabindex: '-1', autocomplete: 'off' })),
       h('div', { class: 'checks' },
-        h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'consent', checked: f.consent === true, 'aria-describedby': 'consentErr' }), h('span', null, 'Elolvastam az adatkezelési tájékoztatót, és hozzájárulok az adataim kezeléséhez az ajánlatadás céljából.')),
+        h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'consent', checked: f.consent === true, 'aria-describedby': 'consentErr' }), h('span', null, 'Elolvastam az ', h('a', { href: './adatkezeles/', target: '_blank', rel: 'noopener' }, 'adatkezelési tájékoztatót'), ', és hozzájárulok az adataim kezeléséhez az ajánlatadás céljából.')),
         h('p', { class: 'err', id: 'consentErr', role: 'alert' }),
         h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'mSms', checked: f.mSms === true }), h('span', null, 'Szeretnék SMS-ben emlékeztetőt a következő karbantartásról. (nem kötelező)')),
         h('label', { class: 'check' }, h('input', { type: 'checkbox', id: 'mMail', checked: f.mMail === true }), h('span', null, 'Szeretnék e-mailben emlékeztetőt a következő karbantartásról. (nem kötelező)'))),
