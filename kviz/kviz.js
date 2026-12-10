@@ -18,12 +18,14 @@
       h1: 'Kérjen ajánlatot kazáncserére.',
       sub: 'Négy rövid kérdés, aztán jelentkezünk.',
       lead: 'Pár kattintás után 24 órán belül visszahívjuk, és egyeztetünk a helyszíni felmérésről.',
+      next: ['Visszahívjuk, és egyeztetünk.', 'Helyszíni felmérés.', 'Írásos árajánlat.'],
+      urgentNote: 'Ha a fűtés most nem működik, ne várjon a visszahívásra: hívjon minket közvetlenül.',
       steps: [
         { id: 'kazan', q: 'Milyen a mostani kazánja?', hint: 'Nem tudja? Semmi gond, a helyszínen megnézzük.', type: 'choice', options: [
           { v: 'kemenyes', l: 'Kéményes (nyílt égésterű)' }, { v: 'turbos', l: 'Turbós (zárt égésterű)' },
           { v: 'kondenzacios', l: 'Kondenzációs' }, { v: 'nem-tudom', l: 'Nem tudom' } ] },
         { id: 'helyzet', q: 'Mikor kellene elvégezni a cserét?', type: 'choice', options: [
-          { v: 'surgos', l: 'Azonnal, mert nem működik' }, { v: 'honapon-belul', l: 'Egy hónapon belül' },
+          { v: 'surgos', l: 'Azonnal, mert nem működik', urgent: true }, { v: 'honapon-belul', l: 'Egy hónapon belül' },
           { v: 'szezon-utan', l: 'A fűtési szezon után' } ] },
         { id: 'meret', q: 'Mekkora a fűtendő terület?', hint: 'Durván elég, a pontos méretet úgyis felmérjük.', type: 'choice', options: [
           { v: '80-alatt', l: '80 m² alatt' }, { v: '80-150', l: '80–150 m²' },
@@ -35,6 +37,8 @@
       h1: 'Kérjen árajánlatot gépészeti munkára.',
       sub: 'Mondja el, mit tervez, mi pedig jelentkezünk.',
       lead: 'Írja le röviden a tervet. 24 órán belül visszahívjuk, és átbeszéljük a részleteket.',
+      next: ['Visszahívjuk, és egyeztetünk.', 'Helyszíni felmérés.', 'Írásos árajánlat.'],
+      urgentNote: 'Ha hiba van, ne várjon a visszahívásra: hívjon minket közvetlenül.',
       steps: [
         { id: 'ingatlan', q: 'Új építés vagy felújítás?', type: 'choice', options: [
           { v: 'uj-haz', l: 'Új ház építése' }, { v: 'haz-felujitas', l: 'Meglévő ház felújítása' },
@@ -43,8 +47,26 @@
           { v: 'futes', l: 'Fűtés (kazán, radiátor, padlófűtés)' }, { v: 'viz', l: 'Víz- és csőszerelés' },
           { v: 'gaz', l: 'Gázvezeték, gázkészülék' }, { v: 'teljes', l: 'Több is: teljes gépészet' } ] },
         { id: 'helyzet', q: 'Mikor kezdődhet a munka?', type: 'choice', options: [
-          { v: 'surgos', l: 'Hiba van, sürgős' }, { v: 'honapon-belul', l: 'Egy hónapon belül' },
+          { v: 'surgos', l: 'Hiba van, sürgős', urgent: true }, { v: 'honapon-belul', l: 'Egy hónapon belül' },
           { v: '1-3-honap', l: '1–3 hónapon belül' }, { v: 'tervezes', l: 'Még csak tervezek' } ] },
+        ZIP ]
+    },
+    karbantartas: {
+      tag: ['Karbantartás', 'Javítás · szerviz'],
+      h1: 'Kérjen időpontot a készülékéhez.',
+      sub: 'Pár adat a készülékről, és jelentkezünk.',
+      lead: 'Mondja el, milyen készüléke van, és mi a gond. 24 órán belül visszahívjuk, és időpontot egyeztetünk.',
+      next: ['Visszahívjuk, és időpontot egyeztetünk.', 'Kiszállunk, és megnézzük a készüléket.', 'Elvégezzük a munkát.'],
+      urgentNote: 'Ha a készülék nem működik, ne várjon a visszahívásra: hívjon minket közvetlenül.',
+      steps: [
+        { id: 'keszulek', q: 'Milyen készüléket érint?', hint: 'Nem biztos benne? Válassza a „Nem tudom\u201d lehetőséget, a helyszínen kiderül.', type: 'choice', options: [
+          { v: 'kazan', l: 'Gázkazán (fűtés)' }, { v: 'bojler', l: 'Gázbojler vagy átfolyós vízmelegítő' },
+          { v: 'konvektor', l: 'Konvektor' }, { v: 'nem-tudom', l: 'Nem tudom' } ] },
+        { id: 'helyzet', q: 'Miben segíthetünk?', type: 'choice', options: [
+          { v: 'evi', l: 'Éves karbantartás' }, { v: 'nem-fut', l: 'Nem fűt rendesen', urgent: true },
+          { v: 'nincs-melegviz', l: 'Nincs melegvíz', urgent: true }, { v: 'hibakod', l: 'Hibakódot ír ki', urgent: true },
+          { v: 'hang-szivargas', l: 'Szokatlan hang vagy vízszivárgás', urgent: true } ] },
+        { id: 'tipus', q: 'Mi a készülék márkája és típusa?', hint: 'Nem kötelező. A típustáblán találja, például: Vaillant ecoTEC plus 246.', type: 'text' },
         ZIP ]
     }
   };
@@ -126,11 +148,12 @@
       var val = state.answers[s.id];
       if (val == null) return;
       var label = val;
+      if (s.type === 'text' && !val) label = 'nincs megadva';
       if (s.options) s.options.forEach(function (o) { if (o.v === val) label = o.l; });
       summary.push({ q: s.q, a: String(label) });
     });
     return {
-      campaign: state.camp, answers: state.answers, summary: summary,
+      campaign: state.camp, answers: state.answers, summary: summary, urgent: isUrgent(),
       contact: { name: v.name, phone: v.phone, email: v.email },
       consents: { privacy: true },
       attribution: attr, eventId: uuid(), elapsedMs: Date.now() - state.t0, page: location.pathname
@@ -149,7 +172,11 @@
   var state, timer;
   var canHist = !!(window.history && history.pushState);
   function fresh(camp) { return { camp: camp, idx: 0, answers: {}, contact: {}, done: false, sent: false, urgent: false, t0: Date.now() }; }
-  function isUrgent() { return state.answers.helyzet === 'surgos'; }
+  function isUrgent() {
+    return CAMPS[state.camp].steps.some(function (st) {
+      return st.options && st.options.some(function (o) { return o.urgent && state.answers[st.id] === o.v; });
+    });
+  }
   function pushStep(i) { if (!canHist) return; try { history.pushState({ fq: 1, i: i }, ''); } catch (e) {} }
   if (canHist) { try { history.replaceState({ fq: 1, i: 0 }, ''); } catch (e) {} }
 
@@ -184,7 +211,7 @@
     var c = CAMPS[state.camp], total = c.steps.length + 1;
     var tg = $('tag'); tg.firstChild.textContent = c.tag[0]; tg.lastChild.textContent = c.tag[1];
     $('h1').textContent = c.h1; $('sub').textContent = c.sub; $('lead').textContent = c.lead;
-    $('seg').classList.toggle('two', state.camp === 'gepeszet');
+    $('seg').setAttribute('data-pos', String({ kazan: 0, karbantartas: 1, gepeszet: 2 }[state.camp]));
     document.querySelectorAll('#seg [data-camp]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.camp === state.camp)); });
     var tl = $('trust'); tl.replaceChildren();
     TRUST.forEach(function (t) {
@@ -207,14 +234,14 @@
       fill(stage, title,
         h('p', { class: 'hint' }, '24 órán belül hívjuk ezekről a számokról. Mentse el őket, hogy felismerje a hívást.'),
         callLinks(),
-        h('ol', { class: 'next' }, h('li', null, 'Visszahívjuk, és egyeztetünk.'), h('li', null, 'Helyszíni felmérés.'), h('li', null, 'Írásos árajánlat.')),
-        state.urgent ? h('p', { class: 'notice' }, 'Ha a fűtés most nem működik, ne várjon a visszahívásra: hívjon minket közvetlenül.') : null,
+        h('ol', { class: 'next' }, c.next.map(function (t) { return h('li', null, t); })),
+        state.urgent ? h('p', { class: 'notice' }, c.urgentNote) : null,
         h('a', { class: 'site-link', href: SITE_URL, target: '_blank', rel: 'noopener' }, 'Ismerje meg a Fiderát: www.fiderageneral.com'));
     } else if (state.idx < c.steps.length) {
       var s = c.steps[state.idx];
       setGauge(state.idx / total, (state.idx + 1) + ' / ' + total, 'kb. 45 másodperc', (state.idx + 1) + '. lépés ' + total + '-ből');
       title = h('h2', { class: 'q', id: 'stepTitle', tabindex: '-1' }, s.q);
-      fill(stage, title, s.hint ? h('p', { class: 'hint' }, s.hint) : null, s.type === 'zip' ? zipStep(s) : choiceStep(s));
+      fill(stage, title, s.hint ? h('p', { class: 'hint' }, s.hint) : null, s.type === 'zip' ? zipStep(s) : s.type === 'text' ? textStep(s) : choiceStep(s));
     } else {
       setGauge(state.idx / total, total + ' / ' + total, 'Utolsó lépés', 'Utolsó lépés');
       title = h('h2', { class: 'q', id: 'stepTitle', tabindex: '-1' }, 'Hova hívjuk vissza?');
@@ -236,6 +263,13 @@
           clearTimeout(timer); timer = setTimeout(function () { go(1); }, reduce ? 0 : 240);
         } }, o.l);
     }));
+  }
+
+  function textStep(s) {
+    var input = h('input', { class: 'input', id: 'tipus', name: 'tipus', type: 'text', autocomplete: 'off', autocapitalize: 'sentences', enterkeyhint: 'next', spellcheck: 'false', maxlength: '60', 'aria-label': 'Márka és típus', placeholder: 'Márka és típus', value: state.answers[s.id] || '' });
+    return h('form', { class: 'form', novalidate: true, onsubmit: function (e) {
+      e.preventDefault(); state.answers[s.id] = input.value.replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 60); go(1); } },
+      h('div', { class: 'field' }, input), h('button', { type: 'submit', class: 'btn wide' }, 'Tovább'));
   }
 
   function zipStep(s) {
@@ -264,7 +298,7 @@
         h('p', { class: 'err', id: errId, role: 'alert' }));
     }
     var form = h('form', { class: 'form', novalidate: true },
-      state.answers.helyzet === 'surgos' ? h('p', { class: 'notice flush' }, 'Sürgős? Ne várjon a visszahívásra, hívjon most: ', h('a', { href: tel(PHONES[0]) }, PHONES[0])) : null,
+      isUrgent() ? h('p', { class: 'notice flush' }, 'Sürgős? Ne várjon a visszahívásra, hívjon most: ', h('a', { href: tel(PHONES[0]) }, PHONES[0])) : null,
       field('name', 'Név', '', { type: 'text', autocomplete: 'name', autocapitalize: 'words', enterkeyhint: 'next', maxlength: '80' }, 'nameErr'),
       field('phone', 'Telefonszám', '', { type: 'tel', inputmode: 'tel', autocomplete: 'tel', enterkeyhint: 'next', spellcheck: 'false', maxlength: '20', placeholder: '20 123 4567' }, 'phoneErr'),
       h('p', { class: 'help tight' }, 'Csak az egyeztetéshez hívjuk.'),

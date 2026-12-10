@@ -62,11 +62,13 @@
     }
   }
 
-  .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; margin-bottom: 18px; max-width: 420px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); }
-  .seg button { position: relative; z-index: 1; min-height: 44px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font-weight: 600; cursor: pointer; transition: color .25s; }
+  .seg { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; margin-bottom: 18px; max-width: 560px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--card); }
+  .seg button { position: relative; z-index: 1; min-height: 48px; padding: 4px 6px; line-height: 1.15; font-size: .875rem; text-wrap: balance; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font-weight: 600; cursor: pointer; transition: color .25s; }
   .seg button[aria-pressed="true"] { color: var(--bg); }
-  .seg-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--ink); transition: transform .3s cubic-bezier(.25, 1, .5, 1); }
-  .seg.two .seg-thumb { transform: translateX(100%); }
+  @media (max-width: 400px) { .seg button { font-size: .75rem; padding: 4px 2px; } }
+  .seg-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 3); border-radius: 999px; background: var(--ink); transition: transform .3s cubic-bezier(.25, 1, .5, 1); }
+  .seg[data-pos="1"] .seg-thumb { transform: translateX(100%); }
+  .seg[data-pos="2"] .seg-thumb { transform: translateX(200%); }
   .tag { display: inline-flex; align-items: stretch; margin: 0 0 10px; border: 1.5px solid var(--accent-ink); border-radius: 6px; overflow: hidden; font-size: .75rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; line-height: 1.2; }
   .tag b { background: var(--accent); color: var(--on-accent); padding: 4px 9px; font-weight: 600; }
   .tag span { padding: 4px 9px; color: var(--accent-ink); }

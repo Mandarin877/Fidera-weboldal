@@ -3,7 +3,7 @@
    Titkos adatok (RESEND_API_KEY) NEM ebben a fájlban vannak: Cloudflare → Worker → Settings → Variables and Secrets. */
 
 const AREA = [[1011, 1239], [2000, 2399], [2600, 2799]];
-const CAMPS = { kazan: 'Kazáncsere', gepeszet: 'Épületgépészet' };
+const CAMPS = { kazan: 'Kazáncsere', gepeszet: 'Épületgépészet', karbantartas: 'Karbantartás és javítás' };
 
 function cors(env, origin) {
   const allowed = String(env.ALLOWED_ORIGINS || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
@@ -57,7 +57,7 @@ export default {
     /* túl gyors kitöltés = valószínűleg bot: sikert mutatunk, de nem küldünk */
     if (Number(d.elapsedMs) < 2500) return reply(200, { ok: true }, c.headers);
 
-    const urgent = answers.helyzet === 'surgos';
+    const urgent = d.urgent === true || answers.helyzet === 'surgos';
     const rows = (Array.isArray(d.summary) ? d.summary.slice(0, 8) : []).map(function (r) { return [str(r && r.q, 120), str(r && r.a, 120)]; });
     rows.push(['Irányítószám', zip]);
     const at = d.attribution && typeof d.attribution === 'object' ? d.attribution : {};
