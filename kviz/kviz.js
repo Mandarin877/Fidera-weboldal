@@ -16,8 +16,8 @@
     kazan: {
       tag: ['Kazáncsere', 'Budapest · Pest vármegye'],
       h1: 'Kérjen ajánlatot kazáncserére.',
-      sub: 'Négy kérdés, és 24 órán belül visszahívjuk.',
-      lead: 'Négy gyors kérdés. Utána 24 órán belül visszahívjuk, és egyeztetünk a helyszíni felmérésről.',
+      sub: 'Négy rövid kérdés, aztán jelentkezünk.',
+      lead: 'Pár kattintás után 24 órán belül visszahívjuk, és egyeztetünk a helyszíni felmérésről.',
       steps: [
         { id: 'kazan', q: 'Milyen a mostani kazánja?', hint: 'Nem tudja? Semmi gond, a helyszínen megnézzük.', type: 'choice', options: [
           { v: 'kemenyes', l: 'Kéményes (nyílt égésterű)' }, { v: 'turbos', l: 'Turbós (zárt égésterű)' },
@@ -33,8 +33,8 @@
     gepeszet: {
       tag: ['Épületgépészet', 'Víz · gáz · fűtés'],
       h1: 'Kérjen árajánlatot gépészeti munkára.',
-      sub: 'Mondja el, mit tervez, és visszahívjuk.',
-      lead: 'Mondja el röviden, mit tervez. 24 órán belül visszahívjuk, és átbeszéljük a részleteket.',
+      sub: 'Mondja el, mit tervez, mi pedig jelentkezünk.',
+      lead: 'Írja le röviden a tervet. 24 órán belül visszahívjuk, és átbeszéljük a részleteket.',
       steps: [
         { id: 'ingatlan', q: 'Új építés vagy felújítás?', type: 'choice', options: [
           { v: 'uj-haz', l: 'Új ház építése' }, { v: 'haz-felujitas', l: 'Meglévő ház felújítása' },
